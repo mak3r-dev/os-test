@@ -1,0 +1,30 @@
+#ifndef INCLUDE_KEYBOARD_H
+#define INCLUDE_KEYBOARD_H
+
+#include "types.h"
+// ========================================
+
+static const char scanCodeMap[128] = {
+    0,  27, '1','2','3','4','5','6','7','8','9','0','-','=','\b',
+    '\t','q','w','e','r','t','y','u','i','o','p','[',']','\n',
+    0,  'a','s','d','f','g','h','j','k','l',';','\'','`',
+    0,  '\\','z','x','c','v','b','n','m',',','.','/', 0,
+    '*', 0, ' '
+    /* rest default to 0 */
+};
+
+#define KEYBOARD_DATA_PORT 0x60
+#define KEYBOARD_COMMAND_PORT 0x64
+#define KEYBOARD_MAX_ASCII 83
+
+
+// UTILITIES
+
+u8int readScanCode();
+
+// MAIN
+
+void keyboardHandler();
+
+// ========================================
+#endif /* INCLUDE_KEYBOARD_H */
